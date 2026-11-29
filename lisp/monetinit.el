@@ -49,7 +49,7 @@
 ;; (require 'texify)
 (use-package jupyterrc
   :custom
-  (jupyter-executable "~/miniforge3/bin/jupyter-lab"))
+  (jupyter-executable "~/miniforge3/bin/jupyter"))
 (require 'completerc)
 (require 'copilotrc)
 (require 'orgrc)
