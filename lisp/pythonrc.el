@@ -43,7 +43,7 @@
 (use-package flycheck
   :custom
   (flycheck-python-flake8-executable "python")
-  (flycheck-flake8rc "~/.emacs.d/lisp/flakerc")
+  (flycheck-flake8rc (expand-file-name "lisp/flakerc" user-emacs-directory))
   )
 
 (use-package blacken)

@@ -1,7 +1,7 @@
 ;;; eafrc.el --- eafrc config  -*- lexical-binding: t; -*-
 
 (use-package eaf
-  :load-path "~/.emacs.d/site-lisp/emacs-application-framework"
+  :load-path (expand-file-name "site-lisp/emacs-application-framework" user-emacs-directory)
   :custom
   ; See https://github.com/emacs-eaf/emacs-application-framework/wiki/Customization
   (eaf-browser-continue-where-left-off t)

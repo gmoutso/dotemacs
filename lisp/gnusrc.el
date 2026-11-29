@@ -2,9 +2,9 @@
 ;; ;; gnus init file
 ;; ;;
 ;; (setq
-;;  gnus-directory "~/.emacs.d/gnus/" ;; most vars initiated from 
-;;  gnus-home-directory "~/.emacs.d/gnus/" ;; all vars initiated from
-;;  gnus-init-file "~/.emacs.d/lisp/gnusrc.el"
+;;  gnus-directory (expand-file-name "gnus/" user-emacs-directory) ;; most vars initiated from 
+;;  gnus-home-directory (expand-file-name "gnus/" user-emacs-directory) ;; all vars initiated from
+;;  gnus-init-file (expand-file-name "lisp/gnusrc.el" user-emacs-directory)
 ;;  send-mail-function (quote smtpmail-send-it)
 ;;  )
 

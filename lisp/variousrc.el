@@ -301,7 +301,7 @@ Does not work with snap firefox because it cannot access hidden files in .cache"
 (setq make-backup-files t
       backup-by-copying t
       ;; backup in one flat place
-      backup-directory-alist '(("." . "~/.emacs.d/backup-files"))
+      backup-directory-alist '(("." . (expand-file-name "backup-files" user-emacs-directory)))
       delete-old-versions t
       kept-new-versions 2
       version-control t

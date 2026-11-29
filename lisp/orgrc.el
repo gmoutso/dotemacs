@@ -26,7 +26,7 @@
   (org-mode . turn-on-org-cdlatex)
   (org-mode . gm/org-hooks)
   :custom
-  (org-latex-preview-ltxpng-directory "~/.emacs.d/latexfragments/")
+  (org-latex-preview-ltxpng-directory (expand-file-name "latexfragments/" user-emacs-directory))
   (org-adapt-indentation nil)
   (org-directory "~/Documents/org")
   ;; make M-Ret not break heading content if cursor is not at the end of item

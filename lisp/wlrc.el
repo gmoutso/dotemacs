@@ -15,18 +15,18 @@
       'wl-draft-kill                               
       'mail-send-hook))
 (setq message-mail-user-agent t)
-(setq wl-init-file "~/.emacs.d/lisp/wlrc.el"
-      wl-folders-file "~/.emacs.d/wl-folders")
+(setq wl-init-file (expand-file-name "lisp/wlrc.el" user-emacs-directory)
+      wl-folders-file (expand-file-name "wl-folders" user-emacs-directory)
 
 ;;
 ;; directories
 ;;
 (setq 
- wl-temporary-file-directory "~/.emacs.d/wanderlust/tmp"
- wl-score-files-directory "~/.emacs.d/wanderlust/elmo"
- elmo-cache-directory "~/.emacs.d/wanderlust/elmo/cache"
- elmo-msgdb-directory "~/.emacs.d/wanderlust/elmo"
- elmo-localdir-folder-path "~/.emacs.d/wanderlust/localMail"
+ wl-temporary-file-directory (expand-file-name "wanderlust/tmp" user-emacs-directory)
+ wl-score-files-directory (expand-file-name "wanderlust/elmo" user-emacs-directory)
+ elmo-cache-directory (expand-file-name "wanderlust/elmo/cache" user-emacs-directory)
+ elmo-msgdb-directory (expand-file-name "wanderlust/elmo" user-emacs-directory)
+ elmo-localdir-folder-path (expand-file-name "wanderlust/localMail" user-emacs-directory)
  )
 
 

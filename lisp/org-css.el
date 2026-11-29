@@ -1,5 +1,5 @@
 ;; put your css files there  -*- lexical-binding: t; -*-
-(defvar org-theme-css-dir "~/.emacs.d/org-css/")
+(defvar org-theme-css-dir (expand-file-name "org-css/" user-emacs-directory))
 ;; org-export-publishing-directory
 
 (defun toggle-org-custom-inline-style ()

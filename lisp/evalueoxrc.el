@@ -15,7 +15,7 @@
   (org-latex-compiler "xelatex")
   )
 (setq org-export-async-init-file
-      (expand-file-name "~/.emacs.d/lisp/evalueoxrc.el"))
+      (expand-file-name (expand-file-name "lisp/evalueoxrc.el" user-emacs-directory)))
 ;; use minted for org source blocks
 (add-to-list 'org-babel-default-header-args '(:eval . "never-export"))
 ;; (setq org-latex-src-block-backend 'minted)
