@@ -151,13 +151,27 @@
            (dest (and path
                       (not (string-prefix-p "citeproc_bib_item" path))
                       (ignore-errors (org-export-resolve-fuzzy-link link info)))))
-      (if (and dest
-               (eq org-pandoc-format 'html5) ; only where ev.lua is used
-               (not (eq (org-element-type dest) 'headline)))
-          (if (org-string-nw-p contents)
-              (format "[[#%s][%s]]" path contents)
-            (format "[[#%s]]" path))
-        (funcall orig link contents info)))))
+      (cond
+       ((and dest (eq org-pandoc-format 'html5)
+             (eq (org-element-type dest) 'headline))
+        ;; Pandoc's org reader does not resolve [[Heading]] / [[*Heading]];
+        ;; link to the heading's pandoc id (CUSTOM_ID or auto identifier).
+        (let* ((title (org-element-property :raw-value dest))
+               (id (or (org-element-property :CUSTOM_ID dest)
+                       (replace-regexp-in-string
+                        " " "-"
+                        (string-trim
+                         (replace-regexp-in-string
+                          "[^[:alnum:] _.-]" "" (downcase title))))))
+               (text (if (org-string-nw-p contents) contents title)))
+          (format "[[#%s][%s]]" id text)))
+       ((and dest
+             (eq org-pandoc-format 'html5) ; only where ev.lua is used
+             (not (eq (org-element-type dest) 'headline)))
+        (if (org-string-nw-p contents)
+            (format "[[#%s][%s]]" path contents)
+          (format "[[#%s]]" path)))
+       (t (funcall orig link contents info))))))
 
 ;; export to html - also applies to org-mime-org-mode-htmlize
 (setq org-html-with-latex t)

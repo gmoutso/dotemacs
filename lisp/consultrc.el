@@ -141,6 +141,12 @@
       (consult-imenu)
     (user-error "Not in a Python buffer")))
 
+;; (with-eval-after-load 'consult-imenu
+;;   (add-to-list 'consult-imenu-config
+;;                '(python-base-mode :types ((?c "Class"    font-lock-type-face)
+;;                                      (?m "Method"   font-lock-function-name-face)
+;;                                      (?f "Function" font-lock-function-name-face)))))
+
 ;; ============================================================================
 ;; Additional Consult Sources Configuration
 ;; ============================================================================

@@ -1074,5 +1074,35 @@ With prefix arg, prompts for OUTPUT-FILE and forces overwrite."
   (message "Wrote %s" output-file)
   output-file)
 
+(defun gm/org-duplicate-names ()
+  "Report duplicate #+NAME: values in the current buffer.
+Return an alist of (NAME . LINES) for the duplicates."
+  (interactive)
+  (let ((seen (make-hash-table :test 'equal))
+        (case-fold-search t)
+        dups)
+    (save-excursion
+      (save-restriction
+        (widen)
+        (goto-char (point-min))
+        (while (re-search-forward
+                "^[ \t]*#\\+name:[ \t]*\\(.+?\\)[ \t]*$" nil t)
+          (push (line-number-at-pos (match-beginning 0))
+                (gethash (match-string-no-properties 1) seen)))))
+    (maphash (lambda (name lines)
+               (when (cdr lines)
+                 (push (cons name (reverse lines)) dups)))
+             seen)
+    (if dups
+        (message "Duplicate #+NAME: %s"
+                 (mapconcat (lambda (d)
+                              (format "%s (lines %s)" (car d)
+                                      (mapconcat #'number-to-string (cdr d) ", ")))
+                            (sort dups (lambda (a b) (string< (car a) (car b))))
+                            "; "))
+      (when (called-interactively-p 'interactive)
+        (message "No duplicate #+NAME: found")))
+    dups))
+
 (provide 'orgrc)
 ;;; orgrc.el ends here
