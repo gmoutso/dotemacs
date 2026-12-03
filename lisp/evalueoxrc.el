@@ -124,7 +124,7 @@
                                       (citeproc . t)))
   ;; all html5 settings live in one defaults file shared with the CLI
   (org-pandoc-options-for-html5
-   '((defaults . "/home/moutsopoulosg/.local/share/pandoc/defaults/ev-html.yaml")))
+   '((defaults . "/home/moutsopoulosg/dev/dotemacs/pandoc/defaults/ev-html.yaml")))
   ;; simplify menu
   (org-pandoc-menu-entry
   '((?h "to html5 and open." org-pandoc-export-to-html5-and-open)
